@@ -1,26 +1,71 @@
 # gnosis mobile
 
-React Native (Expo) mobile client for [gnosis](https://github.com/TruCoder2333/gnosis) — an AI-powered learning platform.
+React Native (Expo) mobile client for the gnosis AI learning platform.
+Same features as the web app — AI-generated courses, lesson viewer, quizzes, tutor chat — running on Android and iOS from a single TypeScript codebase.
 
-Same features as the web app: AI-generated courses, lesson viewer, quizzes, tutor chat. Runs on Android and iOS from the same TypeScript codebase.
-
----
-
-## Prerequisites
-
-| Tool | Version | Install |
-|------|---------|---------|
-| Node.js | 18+ | [nodejs.org](https://nodejs.org) |
-| npm | 9+ | bundled with Node |
-| Expo CLI | latest | `npm i -g expo-cli` (optional — `npx expo` works too) |
-| **Android Studio** | latest | for the Android emulator |
-| **Expo Go app** | latest | install on your phone from the App Store / Play Store |
-
-You do **not** need Xcode or a Mac to develop for Android or to test on a physical iOS device via Expo Go.
+**Related repos**
+- [gnosis-api](https://github.com/TruCoder2333/gnosis-api) — FastAPI backend (run this first)
+- [gnosis-web](https://github.com/TruCoder2333/gnosis) — React web frontend
 
 ---
 
-## Quick start
+## Quick start with Docker (recommended)
+
+The fastest way to get the Expo dev server running without installing Node locally.
+
+### 1 — Make sure the backend is running
+
+```bash
+# In the gnosis-api repo
+docker compose up --build
+```
+
+The API must be reachable before the app can generate courses or chat.
+
+### 2 — Configure
+
+```bash
+cp .env.example .env
+```
+
+Edit `.env`:
+- **Physical device (Expo Go)** — set `API_URL` to your machine's LAN IP, e.g. `http://192.168.1.42:8000`, and keep `EXPO_START_MODE=--tunnel`
+- **Android emulator** — `API_URL=http://10.0.2.2:8000` and `EXPO_START_MODE=--lan`
+- **iOS simulator** — `API_URL=http://localhost:8000` and `EXPO_START_MODE=--localhost`
+
+### 3 — Build and start
+
+```bash
+docker compose up --build
+```
+
+The first build takes ~2 minutes (installs npm deps). Subsequent starts are fast thanks to the `mobile_node_modules` named volume.
+
+### 4 — Open on your device
+
+- **Physical phone**: install [Expo Go](https://expo.dev/go), then scan the QR code printed in the terminal.
+- **Android emulator**: press `a` in the terminal (or `docker compose exec mobile npx expo start --android`).
+- **iOS simulator** (macOS only): press `i`.
+
+Hot reload is active — save any file and the app updates instantly.
+
+### Stop
+
+```bash
+docker compose down
+```
+
+---
+
+## Manual start (without Docker)
+
+### Prerequisites
+
+| Tool | Install |
+|------|---------|
+| Node.js 18+ | [nodejs.org](https://nodejs.org) |
+| Expo Go app | App Store / Play Store |
+| Android Studio | for the Android emulator |
 
 ### 1 — Clone and install
 

@@ -1,0 +1,28 @@
+services:
+  mobile:
+    build: .
+    # Keep stdin open so Expo's interactive CLI works (press 'a', 'i', etc.)
+    stdin_open: true
+    tty: true
+    ports:
+      - "8081:8081"   # Metro bundler (JS bundle)
+      - "19000:19000" # Expo dev server
+      - "19001:19001"
+      - "19002:19002" # Expo Dev Tools web UI
+    volumes:
+      # Mount source so edits hot-reload without rebuilding the image
+      - .:/app
+      # Preserve the container's node_modules — don't overwrite with host's
+      - mobile_node_modules:/app/node_modules
+    environment:
+      # Backend URL. Options:
+      #   Android emulator → http://10.0.2.2:8000
+      #   iOS simulator    → http://localhost:8000
+      #   Physical device  → http://<your-LAN-IP>:8000
+      #   Production       → https://api.gnosis.example.com
+      - EXPO_PUBLIC_API_URL=${API_URL:-http://10.0.2.2:8000}
+      # Start mode: --tunnel (default, works for physical devices) or --lan or --localhost
+      - EXPO_START_MODE=${EXPO_START_MODE:---tunnel}
+
+volumes:
+  mobile_node_modules:
